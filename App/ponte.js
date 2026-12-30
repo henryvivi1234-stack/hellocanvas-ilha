@@ -7,6 +7,7 @@
   if (ilha) window.fetch = async (alvo, opts) => {
     const res = await real.call(window, alvo, opts)
     const m = /^(https?:\/\/[^/]+)\/v1\/jobs(?:\/([0-9a-f-]{36}))?$/.exec(String(alvo)), codigo = opts?.headers?.Authorization
+    if (m?.[2] && res.status === 404) guardar(abertos().filter(id => id !== m[2]))   // o PC ja esqueceu esse
     if (m && codigo && res.ok) res.clone().json().then(d => {
       if (m[2] && !/^(queued|running)$/.test(d.status)) guardar(abertos().filter(id => id !== m[2]))
       const ids = (m[2] ? (/^(queued|running)$/.test(d.status) ? [m[2]] : []) : d.ids || [d.id]).filter(id => id && !vistos.has(id))
