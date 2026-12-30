@@ -29,14 +29,17 @@ jobs:
           xcrun simctl privacy "$id" grant photos-add $HC_ID
           python3 teste/servidor.py >/dev/null 2>&1 &
           dados=$(xcrun simctl get_app_container "$id" $HC_ID data)/Documents
-          env SIMCTL_CHILD_HC_SITE=http://127.0.0.1:8124/ SIMCTL_CHILD_HC_ILHA=http://127.0.0.1:8124 xcrun simctl launch "$id" $HC_ID
+          env SIMCTL_CHILD_HC_SITE=http://127.0.0.1:8124/ SIMCTL_CHILD_HC_ILHA=http://127.0.0.1:8124 SIMCTL_CHILD_HC_PARAR=1 xcrun simctl launch "$id" $HC_ID
+          # para de acompanhar, sai do app e volta: tem de retomar sozinho
+          for i in $(seq 1 60); do grep -q "parado de proposito" "$dados/ilha.txt" 2>/dev/null && break; sleep 1; done
+          xcrun simctl launch "$id" com.apple.Preferences; sleep 2; xcrun simctl launch "$id" $HC_ID
           for i in $(seq 1 60); do grep -q "imagens ficaram prontas" "$dados/ilha.txt" 2>/dev/null && break; sleep 5; done
           xcrun simctl io "$id" screenshot pronto/tela.png
           cat "$dados/ilha.txt" | tee pronto/ilha.txt
-          grep -q "20000/20000 2 imagens ficaram prontas" pronto/ilha.txt
-          grep -q "Imagem 1 de 2 · Na fila · 1 antes" pronto/ilha.txt
+          grep -qE "([0-9]+)/\1 HelloCanvas \| [23] imagens ficaram prontas" pronto/ilha.txt
+          sed -n '/parado de proposito/,$p' pronto/ilha.txt | grep -qE "Imagem [12] de [23] \| Refinando · [0-9]+% · faltam cerca de"
           grep -q "Reconectando" pronto/ilha.txt
-          grep -q "Imagem 2 de 2 · [0-9]*% · faltam cerca de" pronto/ilha.txt
+          test "$(grep -c "Na fila" pronto/ilha.txt)" -lt 12
       - name: Guardar no repositorio
         if: always()
         run: |
