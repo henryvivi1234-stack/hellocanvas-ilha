@@ -22,7 +22,13 @@ final class Ilha {
 
     private init() {
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
-            Task { @MainActor in Ilha.unica.podeRetomar = true; await Ilha.unica.retomar() }
+            Task { @MainActor in
+                #if targetEnvironment(simulator)
+                Ilha.unica.anotar("app ativo")
+                #endif
+                Ilha.unica.podeRetomar = true
+                await Ilha.unica.retomar()
+            }
         }
     }
 
@@ -37,6 +43,9 @@ final class Ilha {
             if resposta == 0 || resposta >= 500 { parados.append(id) } // PC fora: tenta na proxima vez que abrir
             else if r?.status == "queued" || r?.status == "running" { abertos.append(id) }
         }
+        #if targetEnvironment(simulator)
+        anotar("reabriu: \(abertos.count) de \(ids.count) ainda abertos")
+        #endif
         largados.subtract(abertos)
         pedidos += abertos.filter { id in !pedidos.contains { $0.id == id } }.map { Pedido(id: $0) }
         if !ligada, !pedidos.isEmpty { ligar() }
