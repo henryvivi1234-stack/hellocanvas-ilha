@@ -153,7 +153,7 @@ final class Ilha {
                 aviso.title = frase
                 aviso.body = prontas > 0 && abertas == 0 ? "Concluído em " + (s < 60 ? "\(s) s" : "\(s / 60) min \(s % 60) s") : "HelloCanvas"
                 aviso.sound = .default
-                UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: aviso, trigger: nil))
+                try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: aviso, trigger: nil))
             }
         }
         // Deixa "ficou pronta" na Ilha um pouco, como um cartao de concluido; pedido novo ou volta ao app encerra antes.
