@@ -1,0 +1,39 @@
+1/30000 HelloCanvas · Imagem 1 de 3 | Na fila · 1 antes
+2/30000 HelloCanvas · Imagem 1 de 3 | Na fila · 1 antes
+parado de proposito
+app ativo
+reabriu: 3 de 3 ainda abertos
+4600/30000 HelloCanvas · Imagem 1 de 3 | Desenhando · 46% · ~6 s
+7200/30000 HelloCanvas · Imagem 1 de 3 | Desenhando · 72% · ~3 s
+9900/30000 HelloCanvas · Imagem 1 de 3 | Desenhando · 99%
+10000/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10001/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10002/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10003/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10004/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10005/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10006/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10007/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10008/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10009/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10010/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10011/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10012/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10013/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10014/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10015/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10016/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10017/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10018/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10019/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+10020/30000 HelloCanvas · Imagem 2 de 3 | Na fila · 1 antes
+11500/30000 HelloCanvas · Imagem 2 de 3 | Refinando · 15% · ~10 s
+14100/30000 HelloCanvas · Imagem 2 de 3 | Refinando · 41% · ~7 s
+16700/30000 HelloCanvas · Imagem 2 de 3 | Refinando · 67% · ~4 s
+19400/30000 HelloCanvas · Imagem 2 de 3 | Refinando · 94% · ~1 s
+20000/30000 HelloCanvas · Imagem 3 de 3 | Na fila · 1 antes
+20001/30000 HelloCanvas · Imagem 3 de 3 | Reconectando ao PC…
+20002/30000 HelloCanvas · Imagem 3 de 3 | Reconectando ao PC…
+25100/30000 HelloCanvas · Imagem 3 de 3 | Desenhando · 51% · ~6 s
+27700/30000 HelloCanvas · Imagem 3 de 3 | Desenhando · 77% · ~3 s
+30000/30000 HelloCanvas | 3 imagens ficaram prontas
