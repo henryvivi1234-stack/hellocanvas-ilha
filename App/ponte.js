@@ -8,13 +8,22 @@
     const res = await real.call(window, alvo, opts)
     const m = /^(https?:\/\/[^/]+)\/v1\/jobs(?:\/([0-9a-f-]{36}))?$/.exec(String(alvo)), codigo = opts?.headers?.Authorization
     if (m && codigo && res.ok) res.clone().json().then(d => {
+      if (m[2] && !/^(queued|running)$/.test(d.status)) guardar(abertos().filter(id => id !== m[2]))
       const ids = (m[2] ? (/^(queued|running)$/.test(d.status) ? [m[2]] : []) : d.ids || [d.id]).filter(id => id && !vistos.has(id))
       if (!ids.length) return
       ids.forEach(id => vistos.add(id))
+      guardar([...new Set([...abertos(), ...ids])].slice(-20))
       ilha.postMessage({ url: m[1], codigo, ids })
     }).catch(() => {})
     return res
   }
+  // Se o iOS fechar o app de vez, ao abrir de novo ele pergunta ao PC pelos pedidos que ficaram abertos.
+  function abertos() { try { return JSON.parse(localStorage.getItem('hc-ilha')) || [] } catch { return [] } }
+  function guardar(ids) { try { localStorage.setItem('hc-ilha', JSON.stringify(ids)) } catch {} }
+  try {
+    const pc = JSON.parse(localStorage.getItem('hc-pc'))
+    if (ilha && pc?.url && pc.code) for (const id of abertos()) window.fetch(pc.url + '/v1/jobs/' + id, { headers: { Authorization: 'Bearer ' + pc.code }, credentials: 'omit', redirect: 'error' }).catch(() => {})
+  } catch {}
   let wanted = false
   // Interface: abre a que veio no app. Se o site tiver uma mais nova, guarda para a proxima abertura.
   const number = code => Number(/^\/\/v(\d+)\n/.exec(code || '')?.[1] || 0)

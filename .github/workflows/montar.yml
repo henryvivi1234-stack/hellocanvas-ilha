@@ -37,7 +37,7 @@ jobs:
           xcrun simctl io "$id" screenshot pronto/tela.png
           cat "$dados/ilha.txt" | tee pronto/ilha.txt
           grep -qE "([0-9]+)/\1 HelloCanvas \| [23] imagens ficaram prontas" pronto/ilha.txt
-          sed -n '/parado de proposito/,$p' pronto/ilha.txt | grep -qE "Imagem [12] de [23] \| Refinando · [0-9]+% · faltam cerca de"
+          sed -n '/parado de proposito/,$p' pronto/ilha.txt | grep -qE "Imagem [12] de [23] \| Refinando · [0-9]+% · ~"
           grep -q "Reconectando" pronto/ilha.txt
       - name: Guardar no repositorio
         if: always()

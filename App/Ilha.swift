@@ -162,7 +162,7 @@ final class Ilha {
         guard let p = r.percent, p > 0 else { return "Preparando" }
         let parte = r.stage.map { $0 + " · " } ?? ""
         guard let s = r.left, s >= 1 else { return parte + "\(Int(p))%" }
-        return parte + "\(Int(p))% · faltam cerca de " + (s < 60 ? "\(Int(s)) s" : "\(Int((s / 60).rounded())) min")
+        return parte + "\(Int(p))% · ~" + (s < 60 ? "\(Int(s)) s" : "\(Int((s / 60).rounded())) min")
     }
 
     private func mostrar(_ frase: String, _ total: Int, _ versao: [Int]? = nil) {
