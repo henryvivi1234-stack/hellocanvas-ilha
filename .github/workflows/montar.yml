@@ -1,0 +1,45 @@
+name: Montar IPA
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  HC_ID: app.hellocanvas.ilha
+  HC_NOME: HelloCanvas Ilha
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ./montar.sh iphoneos saida
+          mkdir -p pacote/Payload pronto && cp -R saida/HelloCanvas.app pacote/Payload/
+          (cd pacote && zip -qry ../pronto/HelloCanvasIlha.ipa Payload)
+          plutil -p saida/HelloCanvas.app/Info.plist | grep -A2 "Identifier\|DisplayName\|BackgroundModes"
+      - name: Teste no simulador
+        run: |
+          ./montar.sh iphonesimulator teste-sim
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
+          xcrun simctl install "$id" teste-sim/HelloCanvas.app
+          xcrun simctl privacy "$id" grant photos-add $HC_ID
+          python3 teste/servidor.py >/dev/null 2>&1 &
+          dados=$(xcrun simctl get_app_container "$id" $HC_ID data)/Documents
+          env SIMCTL_CHILD_HC_SITE=http://127.0.0.1:8124/ SIMCTL_CHILD_HC_ILHA=http://127.0.0.1:8124 xcrun simctl launch "$id" $HC_ID
+          for i in $(seq 1 60); do grep -q "imagens ficaram prontas" "$dados/ilha.txt" 2>/dev/null && break; sleep 5; done
+          xcrun simctl io "$id" screenshot pronto/tela.png
+          cat "$dados/ilha.txt" | tee pronto/ilha.txt
+          grep -q "20000/20000 2 imagens ficaram prontas" pronto/ilha.txt
+          grep -q "Imagem 1 de 2 · Na fila · 1 antes" pronto/ilha.txt
+          grep -q "Reconectando" pronto/ilha.txt
+          grep -q "Imagem 2 de 2 · [0-9]*% · faltam cerca de" pronto/ilha.txt
+      - name: Guardar no repositorio
+        if: always()
+        run: |
+          cd pronto && git init -q -b pronto && git add -A
+          git -c user.name=montagem -c user.email=montagem@users.noreply.github.com commit -qm "HelloCanvas Ilha ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" pronto
