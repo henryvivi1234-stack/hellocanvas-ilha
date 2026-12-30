@@ -73,10 +73,10 @@ final class Ilha {
     @available(iOS 26.0, *)
     private func ligar() {
         ligada = true
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         #if targetEnvironment(simulator)
         Task { await seguir() } // o simulador nao tem tarefa continua: roda so a consulta
         #else
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
         guard let familia = (Bundle.main.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String])?.first else { return largar() }
         let id = familia.replacingOccurrences(of: "*", with: UUID().uuidString)
         var esperando = true
