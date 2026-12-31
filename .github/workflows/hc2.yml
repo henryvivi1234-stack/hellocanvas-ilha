@@ -1,0 +1,31 @@
+name: HelloCanvas 2 Ilha
+on:
+  push:
+    branches: [ilha-hc2]
+permissions:
+  contents: write
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 12
+    env:
+      HC_NOME: HelloCanvas 2
+      HC_ID: app.hellocanvas.ios.unfiltered
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar e conferir
+        run: |
+          export GITHUB_RUN_NUMBER=$((100 + GITHUB_RUN_NUMBER))
+          bash montar.sh iphoneos saida
+          mkdir -p pacote/Payload
+          cp -R saida/HelloCanvas.app pacote/Payload/HelloCanvas2.app
+          codesign -v pacote/Payload/HelloCanvas2.app
+          (cd pacote && zip -qry ../HelloCanvas2.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: HelloCanvas2, path: HelloCanvas2.ipa }
+      - name: Disponibilizar o IPA
+        run: |
+          git switch --orphan ipa-hc2-${{ github.run_number }}
+          git add -f HelloCanvas2.ipa
+          git -c user.name=montagem -c user.email=montagem@users.noreply.github.com commit -qm "HelloCanvas 2 com Ilha"
+          git push origin HEAD:refs/heads/ipa-hc2-${{ github.run_number }}

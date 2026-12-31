@@ -6,7 +6,7 @@ let site: URL = {
     #if targetEnvironment(simulator)
     if let u = ProcessInfo.processInfo.environment["HC_SITE"].flatMap(URL.init(string:)) { return u }
     #endif
-    return URL(string: "https://hellocanvas.vercel.app/")!
+    return URL(string: "https://hellocanvas-2.vercel.app/")!
 }()
 /// O site e protegido pelo login da Vercel. So estas paginas de entrada abrem dentro do app.
 let entradas = ["vercel.com", "github.com", "gitlab.com", "bitbucket.org", "google.com", "apple.com"]

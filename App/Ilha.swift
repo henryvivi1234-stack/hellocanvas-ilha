@@ -93,7 +93,7 @@ final class Ilha {
                 Task { await self.seguir() }
             }
         }
-        let pedido = BGContinuedProcessingTaskRequest(identifier: id, title: "HelloCanvas", subtitle: "Preparando")
+        let pedido = BGContinuedProcessingTaskRequest(identifier: id, title: "HelloCanvas 2", subtitle: "Preparando")
         pedido.strategy = .fail
         guard aceitou, (try? BGTaskScheduler.shared.submit(pedido)) != nil else { return falhou() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
@@ -166,7 +166,7 @@ final class Ilha {
     }
 
     private func mostrar(_ frase: String, _ total: Int, _ versao: [Int]? = nil) {
-        var titulo = "HelloCanvas"
+        var titulo = "HelloCanvas 2"
         if pedidos.count > 1, feito < total { titulo += " · Imagem \(min(pedidos.count, pedidos.filter { $0.fim != nil }.count + 1)) de \(pedidos.count)" }
         else if let v = versao, v.count == 2 { titulo += " · Versão \(v[0]) de \(v[1])" }
         #if targetEnvironment(simulator)
@@ -199,7 +199,7 @@ final class Ilha {
                 let aviso = UNMutableNotificationContent()
                 let s = Int(Date().timeIntervalSince(inicio))
                 aviso.title = frase
-                aviso.body = prontas > 0 && abertas == 0 ? "Concluído em " + (s < 60 ? "\(s) s" : "\(s / 60) min \(s % 60) s") : "HelloCanvas"
+                aviso.body = prontas > 0 && abertas == 0 ? "Concluído em " + (s < 60 ? "\(s) s" : "\(s / 60) min \(s % 60) s") : "HelloCanvas 2"
                 aviso.sound = .default
                 try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: aviso, trigger: nil))
             }

@@ -3,12 +3,12 @@
 <plist version="1.0"><dict>
 <key>CFBundleDevelopmentRegion</key><string>pt-BR</string>
 <key>CFBundleDisplayName</key><string>HelloCanvas</string>
-<key>CFBundleName</key><string>HelloCanvas</string>
+<key>CFBundleName</key><string>HelloCanvas2</string>
 <key>CFBundleExecutable</key><string>HelloCanvas</string>
 <key>CFBundleIdentifier</key><string>app.hellocanvas.ios</string>
 <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.1</string>
+<key>CFBundleShortVersionString</key><string>1.3</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>LSRequiresIPhoneOS</key><true/>
 <key>MinimumOSVersion</key><string>15.0</string>
